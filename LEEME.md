@@ -20,9 +20,8 @@ Web estática de 8 páginas, en HTML, CSS y JavaScript, sin dependencias. Se pue
 Si se publica en otro alojamiento que no sea Netlify, el formulario necesita otro servicio (por ejemplo Formspree o un PHP del hosting): cambia `action` en `presupuesto.html`.
 
 ## Pendiente de completar (todo lo que va [entre corchetes])
-- Opiniones de Google (Inicio): copiar 3 reseñas reales, con la nota media y el número de reseñas.
+- Opiniones de Google (Inicio): hechas (4,9 con 46 reseñas en diciembre de 2026). Actualizar la nota y el número de vez en cuando.
 - Plazos de reparación y de respuesta al presupuesto, plazo de garantía y zona de recogida a domicilio.
-- Logos de las aseguradoras (Seguros).
 - Fotos que faltan: cabina de pintura, lunas y faros, otros clásicos.
 - Textos legales: NIF y datos registrales. Conviene que los revise su asesoría.
 - Confirmar que el móvil 633 753 221 tiene WhatsApp (botón flotante y cabecera).
