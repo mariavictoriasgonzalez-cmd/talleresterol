@@ -116,3 +116,28 @@
       .catch(function () { enviando = true; form.submit(); });
   });
 })();
+
+// Submenú de servicios, cierre del menú móvil y año del pie
+(function () {
+  document.querySelectorAll('.submenu').forEach(function (sub) {
+    var boton = sub.querySelector('.submenu__boton');
+    boton.addEventListener('click', function () {
+      var abierto = sub.classList.toggle('abierto');
+      boton.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (!sub.contains(e.target)) { sub.classList.remove('abierto'); boton.setAttribute('aria-expanded', 'false'); }
+    });
+    sub.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { sub.classList.remove('abierto'); boton.setAttribute('aria-expanded', 'false'); boton.focus(); }
+    });
+  });
+  var menu = document.getElementById('menu'), botonMenu = document.querySelector('.boton-menu');
+  if (menu) menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      menu.classList.remove('abierto');
+      if (botonMenu) botonMenu.setAttribute('aria-expanded', 'false');
+    });
+  });
+  document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
+})();

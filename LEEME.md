@@ -1,12 +1,13 @@
 # Web de Talleres Terol
 
-Web estática de 8 páginas, en HTML, CSS y JavaScript, sin dependencias. Se puede abrir con doble clic en `index.html` para verla en el ordenador. El formulario y el mapa solo funcionan cuando la web está publicada.
+Web estática de 9 páginas, en HTML, CSS y JavaScript, sin dependencias. Se puede abrir con doble clic en `index.html` para verla en el ordenador. El formulario y el mapa solo funcionan cuando la web está publicada.
 
 ## Páginas
 - `index.html`: Inicio
 - `chapa-y-pintura.html`, `restauracion-de-clasicos.html`, `lunas-y-faros.html`: Servicios
 - `seguros.html`: Seguros
 - `trabajos.html`: Trabajos, con filtros
+- `quienes-somos.html`: Quiénes somos (historia, el taller por dentro y opiniones)
 - `preguntas-frecuentes.html`: Preguntas frecuentes
 - `presupuesto.html`: Presupuesto con fotos (formulario). Después de enviar se muestra `gracias.html`.
 - `aviso-legal.html`, `privacidad.html`, `cookies.html`: plantillas legales
@@ -25,6 +26,13 @@ Si se publica en otro alojamiento que no sea Netlify, el formulario necesita otr
 - Fotos que faltan: cabina de pintura, lunas y faros, otros clásicos.
 - Textos legales: NIF y datos registrales. Conviene que los revise su asesoría.
 - Confirmar que el móvil 633 753 221 tiene WhatsApp (botón flotante y cabecera).
+
+## Estructura
+- Menú: Servicios (desplegable con las tres páginas de servicio), Seguros, Trabajos, Quiénes somos, Contacto y Presupuesto con fotos. Preguntas frecuentes está en el pie y en los bloques de enlaces.
+- Pie de todas las páginas con enlaces a toda la web.
+- En el móvil, barra fija abajo con Llamar, WhatsApp y Presupuesto.
+- Las opiniones de Google se muestran en la portada (justo después de los servicios) y en Quiénes somos. Para cambiarlas, edita los bloques `opiniones-destacadas` de `index.html` y `quienes-somos.html`.
+- Quiénes somos lleva un comentario en el HTML con lo que falta: fundador, si es negocio familiar, quién lo lleva hoy y foto del equipo.
 
 ## Fotos que conviene cambiar
 `reparacion.jpg` (solo 259 px de ancho) y `bancada.jpg` (516 px) vienen de la web antigua y se ven pequeñas. Basta con sustituirlas en `img/` con el mismo nombre (y su versión `-800`).
