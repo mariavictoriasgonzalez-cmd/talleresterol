@@ -48,6 +48,7 @@ Si se publica en otro alojamiento que no sea Netlify, el formulario necesita otr
 `reparacion.jpg` (solo 259 px de ancho) y `bancada.jpg` (516 px) vienen de la web antigua y se ven pequeñas. Basta con sustituirlas en `img/` con el mismo nombre (y su versión `-800`).
 
 ## Notas técnicas
+- Versión del CSS y del JS: cada página los carga con `?v=número`. Al cambiar `css/styles.css` o `js/main.js`, sube ese número en todas las páginas (buscar y reemplazar) para que los navegadores no usen la versión guardada en caché.
 - Las tipografías (Oswald, Inter, JetBrains Mono) se cargan de Google Fonts. Para cumplir mejor con el RGPD se pueden alojar en la propia web.
 - `canonical`, `og:` y `sitemap.xml` usan `https://www.talleresterol.es`. Si el dominio final es otro, búscalo y cámbialo.
 - Datos estructurados (Google): AutoBodyShop en Inicio y FAQPage en Preguntas.
