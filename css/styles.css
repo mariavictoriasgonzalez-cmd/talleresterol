@@ -493,3 +493,11 @@ html:has(.visor-fotos[open]){overflow:hidden}
   .rota span,.portada__fotos img,.ampliable{transition:none}
   .js-revelar .revelar{opacity:1;transform:none;transition:none}
 }
+
+/* --- Campos obligatorios del presupuesto --- */
+.obligatorio{color:var(--rojo);font-weight:700}
+.nota-campos{font-size:14px;color:var(--gris)}
+.campo-ayuda{font-size:13px;font-weight:400;color:var(--gris)}
+.campo-ayuda.error{color:var(--rojo);font-weight:600}
+input:user-invalid,select:user-invalid,textarea:user-invalid,input.mal{border-color:var(--rojo);box-shadow:0 0 0 3px rgba(177,15,46,.15)}
+.subida label.falta{border:2px solid var(--rojo);color:var(--rojo)}

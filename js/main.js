@@ -343,3 +343,44 @@
     activar(v, function () { return v.querySelector('img.activa') || v.querySelector('img'); });
   });
 })();
+
+// Presupuesto: móvil obligatorio y bien escrito, nombre y primera foto obligatorios
+(function () {
+  var form = document.querySelector('form[name="presupuesto"]');
+  if (!form) return;
+  var movil = form.querySelector('input[name="telefono"]');
+  var ayuda = document.getElementById('movil-ayuda');
+  var textoAyuda = ayuda ? ayuda.textContent : '';
+  var revisar = function () {
+    var cifras = movil.value.replace(/\D/g, '').replace(/^(0034|34)(?=\d{9}$)/, '');
+    var msg = '';
+    if (!movil.value.trim()) msg = 'Escribe tu móvil para poder enviarte el presupuesto.';
+    else if (!/^[67]\d{8}$/.test(cifras)) msg = 'Escribe un móvil de 9 cifras que empiece por 6 o 7.';
+    movil.setCustomValidity(msg);
+    return msg;
+  };
+  var pintar = function () {
+    var msg = revisar();
+    movil.classList.toggle('mal', !!msg);
+    if (ayuda) { ayuda.textContent = msg || textoAyuda; ayuda.classList.toggle('error', !!msg); }
+  };
+  if (movil) {
+    revisar();
+    movil.addEventListener('input', function () { if (movil.classList.contains('mal')) pintar(); else revisar(); });
+    movil.addEventListener('blur', function () { if (movil.value.trim()) pintar(); });
+    movil.addEventListener('invalid', pintar);
+  }
+  var nombre = form.querySelector('input[name="nombre"]');
+  if (nombre) {
+    nombre.addEventListener('invalid', function () { nombre.setCustomValidity(nombre.value.trim() ? '' : 'Escribe tu nombre.'); });
+    nombre.addEventListener('input', function () { nombre.setCustomValidity(''); });
+  }
+  var foto1 = form.querySelector('input[name="foto1"]');
+  if (foto1) {
+    foto1.addEventListener('invalid', function () {
+      foto1.closest('label').classList.add('falta');
+      foto1.setCustomValidity(foto1.files && foto1.files.length ? '' : 'Sube al menos la foto general del daño.');
+    });
+    foto1.addEventListener('change', function () { foto1.setCustomValidity(''); foto1.closest('label').classList.remove('falta'); });
+  }
+})();
