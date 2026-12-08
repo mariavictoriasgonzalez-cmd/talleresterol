@@ -34,25 +34,27 @@
 </header>
 <main id="contenido">
 <section class="portada">
-<img src="img/taller.jpg" srcset="img/taller-800.jpg 800w, img/taller.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="Interior del taller con coches en reparación" width="1600" height="1200" class="portada__foto">
+<div class="portada__fotos"><img class="activa" src="img/taller.jpg" srcset="img/taller-800.jpg 800w, img/taller.jpg 1600w" sizes="100vw" alt="Interior del taller con coches en reparación" width="1600" height="1200" fetchpriority="high"><img src="img/clasico-despues.jpg" srcset="img/clasico-despues-800.jpg 800w, img/clasico-despues.jpg 1600w" sizes="100vw" alt="Furgoneta clásica restaurada en el taller" width="1600" height="1200" fetchpriority="low" decoding="async"><img src="img/fachada.jpg" srcset="img/fachada-800.jpg 800w, img/fachada.jpg 1600w" sizes="100vw" alt="Fachada de Talleres Terol en la calle Concepción Arenal" width="1600" height="744" fetchpriority="low" decoding="async"></div>
 <div class="contenedor portada__contenido">
 <div class="portada__texto">
 <span class="etiqueta etiqueta--clara">● Chapa y pintura en Elche</span>
 <h1>Más de 40 años cuidando la carrocería de tu coche</h1>
+<p class="portada__rota" aria-hidden="true">Reparamos <span class="rota"><span class="activa">golpes leves</span><span>siniestros</span><span>coches clásicos</span><span>lunas y faros</span></span></p><p class="sr-only">Reparamos golpes leves, siniestros, coches clásicos, lunas y faros.</p>
 <p>Trabajamos con todas las marcas de vehículos y garantizamos todas nuestras reparaciones. Ven sin cita previa y te damos presupuesto gratis.</p>
 <a class="nota-google" href="#opiniones"><span class="estrellas-oro" aria-hidden="true">★★★★★</span><strong>4,9</strong><span>46 reseñas en Google</span></a>
+<div class="portada__puntos" role="group" aria-label="Fotos de la portada"><button type="button" aria-label="Foto 1: el taller" aria-pressed="true"></button><button type="button" aria-label="Foto 2: clásico restaurado" aria-pressed="false"></button><button type="button" aria-label="Foto 3: la fachada" aria-pressed="false"></button></div>
 </div>
 <div class="ficha"><span class="etiqueta etiqueta--clara">Equipamiento</span><ul><li>Cabina con horno</li><li>Bancada universal</li><li>Pintura ecológica</li></ul></div>
 </div>
 <div class="datos"><div class="contenedor datos__fila">
-<div class="dato"><div class="dato__cifra"><strong>+45</strong><span>años</span></div><span>En la misma calle de Elche, desde 1978</span></div>
+<div class="dato"><div class="dato__cifra"><strong data-contar="45" data-prefijo="+">+45</strong><span>años</span></div><span>En la misma calle de Elche, desde 1978</span></div>
 <div class="dato"><div class="dato__cifra"><strong>Todas</strong><span>las marcas</span></div><span>Y todos los trabajos garantizados</span></div>
 <div class="dato"><div class="dato__cifra"><strong>0 €</strong><span>presupuesto</span></div><span>Gratis y sin ningún compromiso</span></div>
 <div class="dato"><div class="dato__cifra"><strong>Sin cita</strong><span>previa</span></div><span>Ven cuando te venga bien</span></div>
 </div></div>
 </section>
 
-<section class="franja"><p class="franja__texto"><span>Trabajamos con todas las aseguradoras</span><span>Que no te impongan el taller</span></p></section>
+<section class="franja franja--cinta" aria-label="Trabajamos con todas las aseguradoras. Que no te impongan el taller. Presupuesto gratis y sin cita previa, desde 1978 en Elche."><div class="cinta"><p class="franja__texto" aria-hidden="true"><span>Trabajamos con todas las aseguradoras</span><span>Que no te impongan el taller</span><span>Presupuesto gratis</span><span>Sin cita previa</span><span>Desde 1978 en Elche</span></p><p class="franja__texto" aria-hidden="true"><span>Trabajamos con todas las aseguradoras</span><span>Que no te impongan el taller</span><span>Presupuesto gratis</span><span>Sin cita previa</span><span>Desde 1978 en Elche</span></p></div></section>
 
 <section class="seccion" id="servicios"><div class="contenedor">
 <div class="cabecera-seccion"><div><span class="etiqueta">Servicios</span><h2>Todo lo que tu coche necesita</h2></div></div>
@@ -60,16 +62,15 @@
 </div></section>
 
 <section class="seccion opiniones-destacadas" id="opiniones"><div class="contenedor">
-<div class="cabecera-seccion"><div><span class="etiqueta etiqueta--clara">Opiniones de Google</span><h2>Lo que dicen nuestros clientes</h2></div><div class="opiniones__nota"><strong>4,9</strong><span><span class="estrellas-oro" aria-hidden="true">★★★★★</span><a href="https://maps.google.com/?cid=1001811416066256417" target="_blank" rel="noopener">46 reseñas en Google</a></span></div></div>
+<div class="cabecera-seccion"><div><span class="etiqueta etiqueta--clara">Opiniones de Google</span><h2>Lo que dicen nuestros clientes</h2></div><div class="opiniones__nota"><strong data-contar="4.9" data-decimales="1">4,9</strong><span><span class="estrellas-oro" aria-hidden="true">★★★★★</span><a href="https://maps.google.com/?cid=1001811416066256417" target="_blank" rel="noopener"><span data-contar="46">46</span> reseñas en Google</a></span></div></div>
 <div class="opiniones"><figure class="opinion"><blockquote>Un taller donde trabajan muy bien, son atentos y muy profesionales. Cuando llegas con un problema te lo hacen fácil y te vas encantada. Gracias porque da gusto encontrar gente como vosotros</blockquote><figcaption><strong>Maite</strong><span><span class="estrellas-oro" aria-label="5 de 5 estrellas">★★★★★</span> · Google</span></figcaption></figure><figure class="opinion"><blockquote>Trato espectacular, cuidando de mi coche como si fuera de ellos. Lo recomiendo al 100%, rápidos y eficaces. Sin duda lo recomendaré y por supuesto a la mínima volveré a confiar en Talleres Terol</blockquote><figcaption><strong>José</strong><span><span class="estrellas-oro" aria-label="5 de 5 estrellas">★★★★★</span> · Google</span></figcaption></figure><figure class="opinion"><blockquote>Profesionales como la copa de un pino, lleve el coche por un golpe por el seguro y aparte de arreglarlo me retocaron los arañazos y me dejaron el coche impoluto limpio tanto por fuera y por dentro, aparte de ser gente muy atenta y agradable.</blockquote><figcaption><strong>Fran M.</strong><span><span class="estrellas-oro" aria-label="5 de 5 estrellas">★★★★★</span> · Google</span></figcaption></figure></div>
 <p class="opiniones__mas"><a class="enlace-flecha" href="https://maps.google.com/?cid=1001811416066256417" target="_blank" rel="noopener">Ver las 46 reseñas en Google Maps →</a></p>
 </div></section>
 
-<section class="seccion seccion--blanca" id="trabajos" data-fases><div class="contenedor">
-<div class="cabecera-seccion"><div><span class="etiqueta">Trabajos reales</span><h2>Antes y después</h2></div>
-<div class="fases" role="tablist" aria-label="Fases de la restauración"><button type="button" role="tab">Así llegó</button><button type="button" role="tab">Durante</button><button type="button" role="tab">Así salió</button></div></div>
+<section class="seccion seccion--blanca" id="trabajos"><div class="contenedor">
+<div class="cabecera-seccion"><div><span class="etiqueta">Trabajos reales</span><h2>Antes y después</h2></div></div>
 <div class="trabajos-grid">
-<figure class="foto-trabajo"><div class="visor"><img src="img/clasico-antes.jpg" srcset="img/clasico-antes-800.jpg 800w, img/clasico-antes.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="Furgoneta clásica antes de la restauración, con óxido y pintura verde gastada" width="1600" height="1200" loading="lazy" decoding="async"><img src="img/clasico-durante.jpg" srcset="img/clasico-durante-800.jpg 800w, img/clasico-durante.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="La furgoneta desmontada durante la restauración" width="1600" height="1200" loading="lazy" decoding="async"><img src="img/clasico-despues.jpg" srcset="img/clasico-despues-800.jpg 800w, img/clasico-despues.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="La furgoneta restaurada, pintada en azul claro con la carrocería de madera renovada" width="1600" height="1200" class="activa" loading="lazy" decoding="async"><span class="pastilla">Así salió</span></div><figcaption><strong>Restauración de un clásico</strong>Pulsa cada fase para verla</figcaption></figure>
+<figure class="foto-trabajo"><div class="comparar"><img src="img/clasico-despues.jpg" srcset="img/clasico-despues-800.jpg 800w, img/clasico-despues.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="La furgoneta restaurada, pintada en azul claro con la carrocería de madera renovada" width="1600" height="1200" loading="lazy" decoding="async"><img class="comparar__antes" src="img/clasico-antes.jpg" srcset="img/clasico-antes-800.jpg 800w, img/clasico-antes.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="La misma furgoneta antes de la restauración, con óxido y pintura verde gastada" width="1600" height="1200" loading="lazy" decoding="async"><span class="comparar__linea" aria-hidden="true"><span class="comparar__tirador"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></span><span class="pastilla">Antes</span><span class="pastilla pastilla--der">Después</span><input class="comparar__control" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después de la restauración"></div><figcaption><strong>Restauración de un clásico</strong>Arrastra para comparar</figcaption></figure>
 <figure class="foto-trabajo"><div class="foto-golpe"><img src="img/golpe-frontal.jpg" srcset="img/golpe-frontal-800.jpg 800w, img/golpe-frontal.jpg 1316w" sizes="(max-width: 800px) 100vw, 50vw" alt="Coche con el frontal destrozado por un golpe y el mismo coche reparado" width="1316" height="700" loading="lazy" decoding="async"><span class="pastilla">Antes</span><span class="pastilla pastilla--der">Después</span></div><figcaption><strong>Golpe frontal</strong>Chapa y pintura completas</figcaption></figure>
 </div>
 <p class="trabajos__mas"><a class="enlace-flecha" href="trabajos.html">Ver todos los trabajos →</a></p>

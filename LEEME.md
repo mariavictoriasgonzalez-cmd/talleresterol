@@ -34,6 +34,16 @@ Si se publica en otro alojamiento que no sea Netlify, el formulario necesita otr
 - Las opiniones de Google se muestran en la portada (justo después de los servicios) y en Quiénes somos. Para cambiarlas, edita los bloques `opiniones-destacadas` de `index.html` y `quienes-somos.html`.
 - Quiénes somos lleva un comentario en el HTML con lo que falta: fundador, si es negocio familiar, quién lo lleva hoy y foto del equipo.
 
+## Movimiento y fotos
+- Portada: tres fotos de fondo que se cambian cada 6 segundos con un zoom lento (taller, clásico restaurado y fachada). Para cambiarlas, edita el bloque `portada__fotos` de `index.html` y los textos de los botones `portada__puntos`.
+- Bajo el titular, la frase «Reparamos…» va rotando. Las palabras están en el bloque `rota` de `index.html`.
+- Las cifras con `data-contar` cuentan desde 0 al aparecer en pantalla.
+- La franja azul es una cinta que se mueve (se para al pasar el ratón).
+- Antes y después de la furgoneta: se compara arrastrando la barra (bloque `comparar`).
+- Todas las fotos de la web se amplían a pantalla completa al pulsarlas, con flechas, teclado y deslizar el dedo en el móvil. No hay que hacer nada para que una foto nueva se pueda ampliar.
+- Los bloques aparecen suavemente al hacer scroll.
+- Quien tenga activado «reducir movimiento» en su dispositivo ve la web quieta.
+
 ## Fotos que conviene cambiar
 `reparacion.jpg` (solo 259 px de ancho) y `bancada.jpg` (516 px) vienen de la web antigua y se ven pequeñas. Basta con sustituirlas en `img/` con el mismo nombre (y su versión `-800`).
 
