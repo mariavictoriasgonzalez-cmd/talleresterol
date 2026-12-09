@@ -39,7 +39,8 @@ Si se publica en otro alojamiento que no sea Netlify, el formulario necesita otr
 - Bajo el titular, la frase «Reparamos…» va rotando. Las palabras están en el bloque `rota` de `index.html`.
 - Las cifras con `data-contar` cuentan desde 0 al aparecer en pantalla.
 - La franja azul es una cinta que se mueve (se para al pasar el ratón).
-- Antes y después de la furgoneta: se compara arrastrando la barra (bloque `comparar`).
+- «El taller en marcha» (Inicio, sección `taller-vivo`): dos coches reales reparados paso a paso (Así llegó, Diagnóstico/Desmontaje, Reparado/Restaurado y Entrega). Cada paso cambia con zoom de cámara, un círculo que se abre desde el daño y, al final, un panel claro que barre desde la derecha. Los textos, fotos, focos y fichas de cada coche están en la lista `COCHES` de `js/main.js`. Para añadir otro coche, se añade un bloque a esa lista y un botón en `tv-coches`.
+- Las fotos del golpe frontal están separadas en `img/golpe-antes.jpg` y `img/golpe-despues.jpg`.
 - Todas las fotos de la web se amplían a pantalla completa al pulsarlas, con flechas, teclado y deslizar el dedo en el móvil. No hay que hacer nada para que una foto nueva se pueda ampliar.
 - Los bloques aparecen suavemente al hacer scroll.
 - Quien tenga activado «reducir movimiento» en su dispositivo ve la web quieta.

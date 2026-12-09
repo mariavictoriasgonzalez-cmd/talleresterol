@@ -252,7 +252,7 @@
 // Fotos que se amplían a pantalla completa
 (function () {
   var imgs = Array.prototype.filter.call(document.querySelectorAll('main img'), function (img) {
-    return !img.closest('.portada__fotos, .comparar, a, .visor');
+    return !img.closest('.portada__fotos, .comparar, a, .visor, .tv-escena');
   });
   var visores = Array.prototype.slice.call(document.querySelectorAll('main .visor'));
   if (!imgs.length && !visores.length) return;
@@ -383,4 +383,339 @@
     });
     foto1.addEventListener('change', function () { foto1.setCustomValidity(''); foto1.closest('label').classList.remove('falta'); });
   }
+})();
+
+// El taller en marcha: reparación paso a paso con zoom de cámara, revelado en círculo y barrido final
+(function () {
+  var raiz = document.querySelector('.taller-vivo');
+  if (!raiz) return;
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s) { return raiz.querySelector(s); };
+  var escena = $('.tv-escena'), camara = $('.tv-camara'), foto = $('.tv-camara .tv-foto'), fondo = $('.tv-camara .tv-fondo');
+  var revela = $('.tv-revela'), revImg = $('.tv-revela .tv-foto'), revFondo = $('.tv-revela .tv-fondo');
+  var marca = $('.tv-marca'), marcaTxt = $('.tv-marca__texto');
+  var pie = $('.tv-pie'), pieNum = $('.tv-pie__num'), pieTxt = $('.tv-pie__texto');
+  var flecha = $('.tv-flecha'), entrega = $('.tv-entrega'), entCoche = $('.tv-entrega__coche'), entImg = $('.tv-entrega__coche img');
+  var entTit = $('.tv-entrega__titulo'), fichasCaja = $('.tv-fichas');
+  var tabs = Array.prototype.slice.call(raiz.querySelectorAll('.tv-tabs [role="tab"]'));
+  var pastilla = $('.tv-pastilla'), siguiente = $('.tv-siguiente');
+  var botonesCoche = Array.prototype.slice.call(raiz.querySelectorAll('.tv-coches button'));
+
+  var NOTA = '4,9 ★ con 46 reseñas en Google';
+  var COCHES = [
+    { pasos: [
+        { tab: 'Así llegó', img: 'img/golpe-antes.jpg', ajuste: 'contain', alt: 'Coche plateado con el frontal destrozado por un golpe', foco: [0.5, 0.58], texto: 'Llega con el frontal destrozado tras un accidente.' },
+        { tab: 'Diagnóstico', img: 'img/golpe-antes.jpg', ajuste: 'contain', alt: 'Detalle del frontal dañado', foco: [0.5, 0.64], zoom: 1.7, marca: 'Capó, paragolpes y faro', texto: 'Localizamos todo el daño antes de darte el presupuesto.' },
+        { tab: 'Reparado', img: 'img/golpe-despues.jpg', ajuste: 'contain', alt: 'El mismo coche con el frontal reparado y pintado', foco: [0.55, 0.5], texto: 'Bancada, chapa y pintura en cabina con horno. Como el primer día.' },
+        { tab: 'Entrega' }
+      ],
+      entrega: { img: 'img/golpe-despues.jpg', titulo: 'Golpe frontal, reparado', fichas: [['Trabajo', 'Chapa y pintura del frontal'], ['Equipo', 'Bancada universal y cabina con horno'], ['Presupuesto', 'Gratis, con fotos o en el taller'], ['Clientes', NOTA]] } },
+    { pasos: [
+        { tab: 'Así llegó', img: 'img/clasico-antes.jpg', alt: 'Furgoneta clásica con la pintura verde gastada', foco: [0.38, 0.62], texto: 'Una furgoneta clásica con la pintura verde gastada por los años.' },
+        { tab: 'Desmontaje', img: 'img/clasico-durante.jpg', alt: 'La furgoneta desmontada en el taller', foco: [0.52, 0.55], texto: 'La desmontamos para trabajar la chapa a fondo, pieza a pieza.' },
+        { tab: 'Restaurado', img: 'img/clasico-despues.jpg', alt: 'La furgoneta restaurada en azul cielo', foco: [0.62, 0.66], texto: 'Chapa y pintura recuperadas: de verde gastado a azul cielo.' },
+        { tab: 'Entrega' }
+      ],
+      entrega: { img: 'img/clasico-despues.jpg', titulo: 'Clásico restaurado', fichas: [['Trabajo', 'Restauración de chapa y pintura'], ['Color', 'De verde gastado a azul cielo'], ['Equipo', 'Cabina de pintura con horno'], ['Clientes', NOTA]] } }
+  ];
+  var ENTREGA = 3;
+
+  // Motor de animación: cada tween va con requestAnimationFrame y performance.now()
+  var outCubic = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var inOutCubic = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var inOutQuart = function (t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; };
+  var tabla = function (puntos) {
+    return function (t) {
+      for (var i = 1; i < puntos.length; i++) {
+        if (t <= puntos[i][0]) {
+          var a = puntos[i - 1], b = puntos[i];
+          return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]);
+        }
+      }
+      return 1;
+    };
+  };
+  var barrido = tabla([[0, 0], [0.03, 0.03], [0.086, 0.26], [0.157, 0.53], [0.229, 0.68], [0.3, 0.77], [0.371, 0.85], [0.443, 0.895], [0.57, 0.945], [0.72, 0.975], [1, 1]]);
+  var RADIOS = [[0, 9], [0.07, 14], [0.15, 19], [0.22, 25], [0.28, 29], [0.37, 38], [0.43, 62], [0.52, 110], [0.58, 200], [0.65, 330]];
+  var radio = function (t) { // interpolado en escala logarítmica
+    for (var i = 1; i < RADIOS.length; i++) {
+      if (t <= RADIOS[i][0]) {
+        var a = RADIOS[i - 1], b = RADIOS[i], k = (t - a[0]) / (b[0] - a[0]);
+        return Math.exp(Math.log(a[1]) + (Math.log(b[1]) - Math.log(a[1])) * k);
+      }
+    }
+    return 330;
+  };
+  var tween = function (ms, cada, ease, retraso) {
+    return new Promise(function (fin) {
+      var arranca = function () {
+        if (quieto || ms <= 0) { cada(1); fin(); return; }
+        var t0 = performance.now();
+        var paso = function (ahora) {
+          var p = Math.min(1, (ahora - t0) / ms);
+          cada(ease ? ease(p) : p);
+          if (p < 1) requestAnimationFrame(paso); else fin();
+        };
+        requestAnimationFrame(paso);
+      };
+      if (retraso && !quieto) setTimeout(arranca, retraso); else arranca();
+    });
+  };
+
+  // Precarga de fotos para que las transiciones no esperen
+  var medidas = {};
+  var cargar = function (src) {
+    if (medidas[src]) return medidas[src].promesa;
+    var im = new Image();
+    var promesa = new Promise(function (ok) {
+      im.onload = function () { medidas[src].w = im.naturalWidth; medidas[src].h = im.naturalHeight; (im.decode ? im.decode() : Promise.resolve()).catch(function () {}).then(ok); };
+      im.onerror = ok;
+    });
+    medidas[src] = { w: 1600, h: 1200, promesa: promesa };
+    im.src = src;
+    return promesa;
+  };
+  var AJUSTE = {};
+  COCHES.forEach(function (c) { c.pasos.forEach(function (p) { if (p.img) { cargar(p.img); AJUSTE[p.img] = p.ajuste || 'cover'; } }); });
+  var ponerFoto = function (img, fon, src) {
+    var contener = AJUSTE[src] === 'contain';
+    img.src = src; img.style.objectFit = contener ? 'contain' : 'cover';
+    fon.style.display = contener ? 'block' : 'none';
+    if (contener) fon.src = src;
+  };
+
+  // Cámara: zoom z sobre el foco f (coordenadas de la foto, 0-1), llevando el foco hacia el centro según a
+  var coche = 0, paso = 0;
+  var cam = { src: COCHES[0].pasos[0].img, z: 1, f: [0.5, 0.5], a: 0, dx: 0 };
+  var tam = function () { return { W: escena.clientWidth, H: escena.clientHeight }; };
+  var puntoFoto = function (src, f) {
+    var t = tam(), m = medidas[src] || { w: 1600, h: 1200 };
+    var s = AJUSTE[src] === 'contain' ? Math.min(t.W / m.w, t.H / m.h) : Math.max(t.W / m.w, t.H / m.h);
+    return { x: (t.W - m.w * s) / 2 + f[0] * m.w * s, y: (t.H - m.h * s) / 2 + f[1] * m.h * s };
+  };
+  var transformar = function () {
+    var t = tam(), p = puntoFoto(cam.src, cam.f);
+    var objX = p.x + (t.W / 2 - p.x) * cam.a, objY = p.y + (t.H * 0.46 - p.y) * cam.a;
+    var tx = Math.min(0, Math.max(t.W - cam.z * t.W, objX - cam.z * p.x));
+    var ty = Math.min(0, Math.max(t.H - cam.z * t.H, objY - cam.z * p.y));
+    return { tx: tx, ty: ty, enPantalla: { x: tx + cam.z * p.x, y: ty + cam.z * p.y } };
+  };
+  var aplicar = function () {
+    var r = transformar();
+    camara.style.transform = 'translate(' + (r.tx + cam.dx) + 'px,' + r.ty + 'px) scale(' + cam.z + ')';
+    marca.style.transform = 'translate(' + r.enPantalla.x + 'px,' + r.enPantalla.y + 'px)';
+    return r.enPantalla;
+  };
+
+  var ponerPie = function (num, texto) {
+    pie.classList.add('cambia');
+    setTimeout(function () { pieNum.textContent = num; pieTxt.textContent = texto; pie.classList.remove('cambia'); }, quieto ? 0 : 300);
+  };
+  var moverPastilla = function (i, retraso) {
+    var desde = parseFloat(pastilla.dataset.i || 0);
+    pastilla.dataset.i = i;
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+    return tween(600, function (k) { pastilla.style.transform = 'translateX(' + (desde + (i - desde) * k) * 100 + '%)'; }, outCubic, retraso);
+  };
+  var etiquetasCoche = function () {
+    COCHES[coche].pasos.forEach(function (p, i) { tabs[i].textContent = p.tab; });
+    botonesCoche.forEach(function (b, i) { b.setAttribute('aria-pressed', i === coche ? 'true' : 'false'); });
+  };
+  var textoSiguiente = function () {
+    siguiente.firstChild.nodeValue = paso === ENTREGA ? 'Ver el otro coche ' : 'Siguiente paso ';
+  };
+
+  // Círculo que se abre en el punto p mostrando la foto nueva, que se aleja de ~3× a 1×
+  var revelar = function (src, alt, p) {
+    return cargar(src).then(function () {
+      ponerFoto(revImg, revFondo, src);
+      var t = tam();
+      var lejos = Math.max(Math.hypot(p.x, p.y), Math.hypot(t.W - p.x, p.y), Math.hypot(p.x, t.H - p.y), Math.hypot(t.W - p.x, t.H - p.y)) * 1.02;
+      revela.style.clipPath = 'circle(0px at ' + p.x + 'px ' + p.y + 'px)';
+      revela.style.visibility = 'visible';
+      var z0 = cam.z;
+      var empuje = tween(900, function (k) { cam.z = z0 * (1 + 0.15 * k); aplicar(); }, outCubic);
+      var circulo = tween(900, function (k) {
+        var v = radio(k * 0.65);
+        var esc = Math.pow(Math.max(1, 330 / v), 0.45);
+        revela.style.clipPath = 'circle(' + (v / 330 * lejos) + 'px at ' + p.x + 'px ' + p.y + 'px)';
+        revImg.style.transform = revFondo.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) scale(' + esc + ') translate(' + (-p.x) + 'px,' + (-p.y) + 'px)';
+      }, null, 150);
+      return Promise.all([empuje, circulo]).then(function () {
+        ponerFoto(foto, fondo, src); foto.alt = alt;
+        cam.src = src;
+        return (foto.decode ? foto.decode() : Promise.resolve()).catch(function () {});
+      }).then(function () {
+        revela.style.visibility = 'hidden';
+        revela.style.clipPath = 'none';
+        revImg.style.transform = revFondo.style.transform = 'none';
+      });
+    });
+  };
+
+  // Ir a un paso del coche actual
+  var irA = function (destino) {
+    destino = Math.max(0, Math.min(ENTREGA, destino));
+    if (destino === paso) return Promise.resolve();
+    var c = COCHES[coche], desde = paso;
+    paso = destino;
+    textoSiguiente();
+    var pastillaLista = moverPastilla(destino, 50);
+
+    if (destino === ENTREGA) return Promise.all([pastillaLista, abrirEntrega()]);
+    var d = c.pasos[destino];
+    ponerPie('0' + (destino + 1), d.texto);
+    if (desde === ENTREGA) { prepararEscena(d); return Promise.all([pastillaLista, cerrarEntrega()]); }
+
+    marca.classList.remove('ver');
+    var accion;
+    if (d.img === cam.src) {
+      // Misma foto: solo se mueve la cámara (zoom al daño o vuelta atrás)
+      var z0 = cam.z, a0 = cam.a, f0 = cam.f.slice(), z1 = d.zoom || 1, a1 = d.zoom ? 1 : 0;
+      cam.f = d.foco;
+      if (z0 === 1) f0 = d.foco;
+      accion = tween(1200, function (k) {
+        cam.z = z0 + (z1 - z0) * k; cam.a = a0 + (a1 - a0) * k;
+        cam.f = [f0[0] + (d.foco[0] - f0[0]) * k, f0[1] + (d.foco[1] - f0[1]) * k];
+        aplicar();
+      }, inOutQuart);
+    } else {
+      var p = cam.z > 1 ? transformar().enPantalla : puntoFoto(cam.src, c.pasos[desde].foco || [0.5, 0.5]);
+      accion = revelar(d.img, d.alt, p).then(function () {
+        cam.z = 1.06; cam.a = 0; cam.f = d.foco; aplicar();
+        if (d.zoom) {
+          return tween(1200, function (k) { cam.z = 1 + (d.zoom - 1) * k; cam.a = k; aplicar(); }, inOutQuart);
+        }
+        return tween(380, function (k) { cam.z = 1.06 - 0.06 * k; aplicar(); }, outCubic);
+      });
+    }
+    return Promise.all([pastillaLista, accion]).then(function () {
+      if (d.marca) { marcaTxt.textContent = d.marca; aplicar(); marca.classList.add('ver'); }
+    });
+  };
+
+  var prepararEscena = function (d) {
+    ponerFoto(foto, fondo, d.img); foto.alt = d.alt; cam.src = d.img;
+    cam.z = d.zoom || 1; cam.a = d.zoom ? 1 : 0; cam.f = d.foco;
+    aplicar();
+    if (d.marca) { marcaTxt.textContent = d.marca; marca.classList.add('ver'); } else marca.classList.remove('ver');
+  };
+
+  // Entrega: panel claro que barre desde la derecha con el coche deslizándose
+  var abrirEntrega = function () {
+    var e = COCHES[coche].entrega, t = tam();
+    marca.classList.remove('ver');
+    entImg.src = e.img; entImg.alt = COCHES[coche].pasos[2].alt;
+    entTit.textContent = e.titulo;
+    fichasCaja.textContent = '';
+    var fichas = e.fichas.map(function (f) {
+      var div = document.createElement('div'); div.className = 'tv-ficha';
+      var et = document.createElement('span'); et.textContent = f[0];
+      var va = document.createElement('strong'); va.textContent = f[1];
+      div.appendChild(et); div.appendChild(va); fichasCaja.appendChild(div);
+      return div;
+    });
+    entrega.style.visibility = 'visible';
+    entrega.setAttribute('aria-hidden', 'false');
+    pie.classList.add('cambia');
+    var desliz = t.W * (t.W <= 900 ? 0.16 : 0.31);
+    var a = tween(1400, function (k) { entrega.style.clipPath = 'inset(0 0 0 ' + (1 - barrido(k)) * 100 + '%)'; });
+    var b = tween(1800, function (k) { entCoche.style.transform = 'translateX(' + (-desliz * (1 - k)) + 'px)'; }, outCubic);
+    var c = Promise.all(fichas.map(function (f, i) {
+      return tween(380, function (k) { f.style.opacity = k; f.style.transform = 'translateY(' + 10 * (1 - k) + 'px)'; }, outCubic, 450 + i * 90);
+    }));
+    return Promise.all([a, b, c]);
+  };
+  var cerrarEntrega = function () {
+    var t = tam(), desliz = t.W * (t.W <= 900 ? 0.16 : 0.31);
+    entrega.setAttribute('aria-hidden', 'true');
+    var a = tween(1400, function (k) { entrega.style.clipPath = 'inset(0 ' + barrido(k) * 100 + '% 0 0)'; });
+    var b = tween(1800, function (k) { cam.dx = desliz * (1 - k); aplicar(); }, outCubic);
+    return Promise.all([a, b]).then(function () {
+      entrega.style.visibility = 'hidden';
+      entrega.style.clipPath = 'inset(0 0 0 100%)';
+      cam.dx = 0; aplicar();
+    });
+  };
+
+  // Cambiar de coche: el nuevo aparece en un círculo desde el centro de la escena
+  var irACoche = function (n) {
+    if (n === coche) return Promise.resolve();
+    coche = n;
+    var desde = paso, d = COCHES[coche].pasos[0];
+    paso = 0;
+    etiquetasCoche(); textoSiguiente();
+    var pastillaLista = moverPastilla(0, 50);
+    ponerPie('01', d.texto);
+    if (desde === ENTREGA) { prepararEscena(d); return Promise.all([pastillaLista, cerrarEntrega()]); }
+    marca.classList.remove('ver');
+    var t = tam();
+    return Promise.all([pastillaLista, revelar(d.img, d.alt, { x: t.W / 2, y: t.H * 0.5 }).then(function () {
+      cam.z = 1.06; cam.a = 0; cam.f = d.foco; aplicar();
+      return tween(380, function (k) { cam.z = 1.06 - 0.06 * k; aplicar(); }, outCubic);
+    })]);
+  };
+
+  // Cola de peticiones: si llega una mientras otra se anima, espera (solo la última)
+  var ocupado = false, pendiente = null;
+  var pedir = function (fn) {
+    if (ocupado) { pendiente = fn; return; }
+    ocupado = true;
+    Promise.resolve().then(fn).catch(function () {}).then(function () {
+      ocupado = false;
+      if (pendiente) { var p = pendiente; pendiente = null; pedir(p); }
+    });
+  };
+
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { pedir(function () { return irA(i); }); }); });
+  raiz.querySelector('.tv-tabs').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    var i = Math.max(0, Math.min(ENTREGA, paso + (e.key === 'ArrowRight' ? 1 : -1)));
+    tabs[i].focus();
+    pedir(function () { return irA(i); });
+  });
+  botonesCoche.forEach(function (b, i) { b.addEventListener('click', function () { pedir(function () { return irACoche(i); }); }); });
+  siguiente.addEventListener('click', function () {
+    pedir(function () { return paso === ENTREGA ? irACoche((coche + 1) % COCHES.length) : irA(paso + 1); });
+  });
+  escena.addEventListener('click', function (e) {
+    if (paso === ENTREGA || e.target.closest('a, button')) return;
+    var r = escena.getBoundingClientRect();
+    var ir = e.clientX - r.left < r.width / 2 ? -1 : 1;
+    pedir(function () { return irA(paso + ir); });
+  });
+  escena.addEventListener('keydown', function (e) {
+    if (e.target !== escena) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); pedir(function () { return irA(paso + 1); }); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); pedir(function () { return irA(paso - 1); }); }
+  });
+
+  // Flecha roja que sigue al ratón y apunta hacia donde irá el clic
+  if (!quieto && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var fx = 0, fy = 0, ox = 0, oy = 0, giro = 0, vis = 0, dentro = false, bucle = 0;
+    var mover = function () {
+      var r = escena.getBoundingClientRect();
+      fx += (ox + 16 - fx) * 0.22; fy += (oy + 14 - fy) * 0.22;
+      giro += ((ox < r.width / 2 ? 180 : 0) - giro) * 0.18;
+      vis += ((dentro && paso !== ENTREGA ? 1 : 0) - vis) * 0.12;
+      flecha.style.opacity = vis.toFixed(3);
+      flecha.style.transform = 'translate(' + fx + 'px,' + fy + 'px) rotate(' + giro + 'deg)';
+      if (dentro || vis > 0.01) bucle = requestAnimationFrame(mover); else { bucle = 0; flecha.style.opacity = 0; }
+    };
+    escena.addEventListener('pointermove', function (e) {
+      var r = escena.getBoundingClientRect();
+      ox = e.clientX - r.left; oy = e.clientY - r.top;
+      if (!dentro) { dentro = true; if (vis < 0.01) { fx = ox + 16; fy = oy + 14; } }
+      if (!bucle) bucle = requestAnimationFrame(mover);
+    });
+    escena.addEventListener('pointerleave', function () { dentro = false; });
+  }
+
+  // Arranque
+  cam.f = COCHES[0].pasos[0].foco;
+  pastilla.style.transform = 'translateX(0%)';
+  tabs.forEach(function (t, k) { t.tabIndex = k === 0 ? 0 : -1; });
+  cargar(cam.src).then(aplicar);
+  window.addEventListener('resize', aplicar);
 })();

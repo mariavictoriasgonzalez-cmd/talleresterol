@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612090052">
+<link rel="stylesheet" href="css/styles.css?v=202612090937">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoBodyShop", "name": "Talleres Terol", "image": "https://www.talleresterol.es/img/taller.jpg", "url": "https://www.talleresterol.es", "telephone": "+34 966 634 136", "email": "autos@talleresterol.es", "foundingDate": "1978", "address": {"@type": "PostalAddress", "streetAddress": "Calle Concepción Arenal, 135", "addressLocality": "Elche", "postalCode": "03204", "addressRegion": "Alicante", "addressCountry": "ES"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:30", "closes": "17:30"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:30", "closes": "14:30"}], "areaServed": "Elche", "geo": {"@type": "GeoCoordinates", "latitude": 38.2599015, "longitude": -0.7076274}, "hasMap": "https://maps.google.com/?cid=1001811416066256417", "sameAs": ["https://maps.google.com/?cid=1001811416066256417"]}</script>
 </head>
 <body>
@@ -67,13 +67,29 @@
 <p class="opiniones__mas"><a class="enlace-flecha" href="https://maps.google.com/?cid=1001811416066256417" target="_blank" rel="noopener">Ver las 46 reseñas en Google Maps →</a></p>
 </div></section>
 
-<section class="seccion seccion--blanca" id="trabajos"><div class="contenedor">
-<div class="cabecera-seccion"><div><span class="etiqueta">Trabajos reales</span><h2>Antes y después</h2></div></div>
-<div class="trabajos-grid">
-<figure class="foto-trabajo"><div class="comparar"><img src="img/clasico-despues.jpg" srcset="img/clasico-despues-800.jpg 800w, img/clasico-despues.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="La furgoneta restaurada, pintada en azul claro con la carrocería de madera renovada" width="1600" height="1200" loading="lazy" decoding="async"><img class="comparar__antes" src="img/clasico-antes.jpg" srcset="img/clasico-antes-800.jpg 800w, img/clasico-antes.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="La misma furgoneta antes de la restauración, con óxido y pintura verde gastada" width="1600" height="1200" loading="lazy" decoding="async"><span class="comparar__linea" aria-hidden="true"><span class="comparar__tirador"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></span><span class="pastilla">Antes</span><span class="pastilla pastilla--der">Después</span><input class="comparar__control" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después de la restauración"></div><figcaption><strong>Restauración de un clásico</strong>Arrastra para comparar</figcaption></figure>
-<figure class="foto-trabajo"><div class="foto-golpe"><img src="img/golpe-frontal.jpg" srcset="img/golpe-frontal-800.jpg 800w, img/golpe-frontal.jpg 1316w" sizes="(max-width: 800px) 100vw, 50vw" alt="Coche con el frontal destrozado por un golpe y el mismo coche reparado" width="1316" height="700" loading="lazy" decoding="async"><span class="pastilla">Antes</span><span class="pastilla pastilla--der">Después</span></div><figcaption><strong>Golpe frontal</strong>Chapa y pintura completas</figcaption></figure>
+<section class="seccion seccion--blanca taller-vivo" id="trabajos" aria-labelledby="tv-titulo"><div class="contenedor">
+<div class="cabecera-seccion"><div><span class="etiqueta">Trabajos reales, paso a paso</span><h2 id="tv-titulo">El taller en marcha</h2></div><p>Elige un coche y síguelo desde que llega hasta que lo entregamos.</p></div>
+<div class="tv-mando">
+<div class="tv-coches" role="group" aria-label="Elige un coche"><button type="button" data-coche="0" aria-pressed="true"><span>01</span>Golpe frontal</button><button type="button" data-coche="1" aria-pressed="false"><span>02</span>Clásico</button></div>
+<div class="tv-tabs" role="tablist" aria-label="Pasos de la reparación"><span class="tv-pastilla" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-paso="0">Así llegó</button><button type="button" role="tab" aria-selected="false" data-paso="1">Diagnóstico</button><button type="button" role="tab" aria-selected="false" data-paso="2">Reparado</button><button type="button" role="tab" aria-selected="false" data-paso="3">Entrega</button></div>
+<button type="button" class="tv-siguiente">Siguiente paso <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
-<p class="trabajos__mas"><a class="enlace-flecha" href="trabajos.html">Ver todos los trabajos →</a></p>
+<div class="tv-escena" tabindex="0" aria-roledescription="escena" aria-label="Reparación paso a paso. Usa las flechas del teclado para avanzar o retroceder.">
+<div class="tv-camara"><img class="tv-fondo" src="img/golpe-antes.jpg" alt="" aria-hidden="true"><img class="tv-foto" style="object-fit:contain" src="img/golpe-antes.jpg" alt="Coche plateado con el frontal destrozado por un golpe" width="657" height="700"></div>
+<div class="tv-revela" aria-hidden="true"><img class="tv-fondo" alt=""><img class="tv-foto" alt=""></div>
+<div class="tv-marca" aria-hidden="true"><span class="tv-marca__aro"></span><span class="tv-marca__texto"></span></div>
+<div class="tv-pie" aria-live="polite"><span class="tv-pie__num">01</span><span class="tv-pie__texto">Llega con el frontal destrozado tras un accidente.</span></div>
+<span class="tv-flecha" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<div class="tv-entrega" aria-hidden="true">
+<div class="tv-entrega__coche"><img alt="" width="1600" height="1200"></div>
+<div class="tv-entrega__datos">
+<span class="etiqueta">Entregado</span>
+<h3 class="tv-entrega__titulo"></h3>
+<div class="tv-fichas"></div>
+<div class="tv-entrega__botones"><a class="btn btn--rojo" href="presupuesto.html">Pide tu presupuesto con fotos</a><a class="enlace-flecha" href="trabajos.html">Ver todos los trabajos →</a></div>
+</div>
+</div>
+</div>
 </div></section>
 
 <section class="seccion" id="como-trabajamos"><div class="contenedor">
@@ -127,6 +143,6 @@
 </main>
 <nav class="barra-movil" aria-label="Contacto rápido"><a href="tel:+34966634136"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Llamar</span></a><a class="barra-movil__wa" href="https://wa.me/34633753221?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Talleres%20Terol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 10c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.6c-3.5 0-7-3.5-7-7l1.6-.5 1 2z"/></svg><span>WhatsApp</span></a><a class="barra-movil__presu" href="presupuesto.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg><span>Presupuesto</span></a></nav>
 <a class="wa-flotante" href="https://wa.me/34633753221?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Talleres%20Terol" aria-label="Escríbenos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 10c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.6c-3.5 0-7-3.5-7-7l1.6-.5 1 2z"/></svg></a>
-<script src="js/main.js?v=202612090052" defer></script>
+<script src="js/main.js?v=202612090937" defer></script>
 </body>
 </html>
