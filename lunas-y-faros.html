@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612090937">
+<link rel="stylesheet" href="css/styles.css?v=202612091001">
 </head>
 <body>
 <a class="sr-only" href="#contenido">Saltar al contenido</a>
@@ -33,25 +33,38 @@
 </header>
 <main id="contenido">
 <section class="cabecera-pagina">
-<div class="contenedor cabecera-pagina__grid cabecera-pagina__grid--solo">
+<div class="contenedor cabecera-pagina__grid">
 <div class="cabecera-pagina__texto">
 <nav class="migas" aria-label="Estás en"><a href="index.html">Inicio</a> / Servicios / Lunas y faros</nav>
 <h1>Lunas y faros</h1>
 <p>Sustituimos parabrisas y cristales y restauramos faros para que tengan más luz y mejor aspecto. Reparación exprés con cita.</p>
 <div class="botones"><a class="btn btn--rojo" href="presupuesto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Presupuesto con fotos</a><a class="btn btn--borde-claro" href="tel:+34966634136">966 634 136</a></div>
 </div>
-
+<svg class="ilustracion-faro" viewBox="0 0 520 360" role="img" aria-label="Ilustración de un faro encendido">
+<defs><linearGradient id="haz" x1="0" x2="1"><stop offset="0" stop-color="#FFF6D6" stop-opacity=".95"/><stop offset="1" stop-color="#FFF6D6" stop-opacity="0"/></linearGradient>
+<radialGradient id="lente" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E8EDF7"/><stop offset="1" stop-color="#8E9AB4"/></radialGradient></defs>
+<path class="ilustracion-faro__haz" d="M170 132 L520 20 L520 340 L170 228 Z" fill="url(#haz)"/>
+<rect x="18" y="70" width="190" height="220" rx="96" fill="#1B2440"/>
+<rect x="34" y="86" width="158" height="188" rx="80" fill="#2A355A"/>
+<circle cx="113" cy="180" r="74" fill="url(#lente)"/>
+<circle cx="113" cy="180" r="74" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="3"/>
+<circle cx="113" cy="180" r="30" fill="#FFFFFF"/>
+<path d="M70 140 Q 92 118 122 116" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none" opacity=".9"/>
+<rect x="18" y="300" width="190" height="10" rx="5" fill="#B10F2E"/>
+</svg>
 </div>
 </section>
 <div class="raya" aria-hidden="true"><span></span><span></span></div>
-<section class="seccion" style="padding-top:40px"><div class="contenedor"><div class="bloque-servicio"><div class="dos-col__texto"><span class="etiqueta">01 — Cristales</span><h2>Sustitución de lunas</h2><p>Parabrisas y cristales.</p><ul class="lista lista--grande"><li><div><strong>Parabrisas</strong><span>[Con o sin aseguradora: a confirmar.]</span></div></li><li><div><strong>Cristales laterales y luneta</strong><span>[A confirmar con el taller.]</span></div></li></ul></div><div class="bloque-servicio__fotos"><div class="hueco-foto hueco-foto--alto">[Foto de un parabrisas cambiado]</div><div class="hueco-foto hueco-foto--alto">[Foto del trabajo en el taller]</div></div></div><div class="bloque-servicio"><div class="dos-col__texto"><span class="etiqueta">02 — Iluminación</span><h2>Restauración de faros</h2><p>Más luz y mejor aspecto.</p><ul class="lista lista--grande"><li><div><strong>Pulido y protección</strong><span>[Proceso a confirmar con el taller.]</span></div></li><li><div><strong>Más seguridad de noche</strong><span>Unos faros limpios alumbran mejor.</span></div></li></ul></div><div class="bloque-servicio__fotos"><div class="hueco-foto hueco-foto--alto">[Foto: faro antes]</div><div class="hueco-foto hueco-foto--alto">[Foto: faro después]</div></div></div><div class="bloque-servicio"><div class="dos-col__texto"><span class="etiqueta">03 — Con cita</span><h2>Reparación exprés</h2><p>Para arreglos rápidos, llámanos antes y te damos cita.</p><ul class="lista lista--grande"><li><div><strong>Con cita previa</strong><span>Llama al 966 634 136.</span></div></li><li><div><strong>[Qué entra como exprés]</strong><span>[A confirmar con el taller.]</span></div></li></ul></div><div class="bloque-servicio__fotos"><div class="hueco-foto hueco-foto--alto">[Foto de una reparación rápida]</div><div class="hueco-foto hueco-foto--alto">[Otra foto]</div></div></div></div></section>
+<section class="seccion"><div class="contenedor">
+<div class="tarjetas-servicio">
+<article class="tarjeta-servicio"><span class="tarjeta-servicio__icono"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 34 C10 18 16 12 24 12 C32 12 38 18 42 34 Z"/><path d="M24 34 L30 20"/><path d="M12 30 L16 22"/></svg></span><span class="etiqueta">01 · Cristales</span><h2>Sustitución de lunas</h2><p>Cambiamos el parabrisas, los cristales laterales y la luneta trasera.</p><ul class="lista"><li><div><strong>Parabrisas</strong></div></li><li><div><strong>Cristales laterales y luneta</strong></div></li></ul></article>
+<article class="tarjeta-servicio"><span class="tarjeta-servicio__icono"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10 C10 10 6 17 6 24 C6 31 10 38 20 38 Z"/><path d="M27 16 L42 12M27 24 L44 24M27 32 L42 36"/></svg></span><span class="etiqueta">02 · Iluminación</span><h2>Restauración de faros</h2><p>Faros amarillentos o mates que vuelven a dar luz y a verse bien.</p><ul class="lista"><li><div><strong>Pulido y protección</strong></div></li><li><div><strong>Más seguridad de noche</strong><span>Unos faros limpios alumbran mejor.</span></div></li></ul></article>
+<article class="tarjeta-servicio"><span class="tarjeta-servicio__icono"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="27" r="15"/><path d="M24 27 L24 19M20 6 L28 6M24 6 L24 12M36 15 L39 12"/></svg></span><span class="etiqueta">03 · Con cita</span><h2>Reparación exprés</h2><p>Para arreglos rápidos, llámanos antes y te damos cita.</p><ul class="lista"><li><div><strong>Con cita previa</strong><span>Llama al 966 634 136.</span></div></li></ul></article>
+</div>
+</div></section>
 <section class="seccion" style="padding-top:0"><div class="contenedor relacionados">
 <a href="chapa-y-pintura.html"><span class="etiqueta">Servicio</span><strong>Chapa y pintura →</strong><span>De golpes leves a siniestros, con cabina y bancada.</span></a><a href="restauracion-de-clasicos.html"><span class="etiqueta">Servicio</span><strong>Restauración de clásicos →</strong><span>Devolvemos su aspecto original.</span></a><a href="seguros.html"><span class="etiqueta">¿Tienes seguro?</span><strong>Seguros →</strong><span>Trabajamos con todas las aseguradoras.</span></a>
 </div></section>
-<section class="seccion" style="padding-top:0"><div class="contenedor"><div class="cta">
-<div><span class="etiqueta etiqueta--clara">Presupuesto gratis</span><h2>Mándanos unas fotos y te decimos cuánto cuesta</h2></div>
-<a class="btn btn--blanco" href="presupuesto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Pedir presupuesto con fotos</a>
-</div></div></section>
 <section class="contacto" id="contacto">
 <div class="contenedor"><div class="contacto__caja">
 <div class="contacto__grid">
@@ -59,7 +72,7 @@
 <span class="etiqueta etiqueta--clara">Ven sin cita previa</span>
 <h2>Te hacemos el presupuesto gratis.</h2>
 <p>Para el coche de sustitución y las reparaciones exprés, llámanos antes y te damos cita.</p>
-<div class="botones"><a class="btn btn--rojo" href="tel:+34966634136">966 634 136</a><a class="btn btn--borde-claro" href="tel:+34633753221">Móvil 633 753 221</a></div>
+<div class="botones"><a class="btn btn--rojo" href="presupuesto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Presupuesto con fotos</a><a class="btn btn--borde-claro" href="tel:+34966634136">966 634 136</a></div>
 </div>
 <iframe class="mapa" title="Mapa: Talleres Terol, Calle Concepción Arenal 135, Elche" src="https://www.google.com/maps?q=Talleres+Terol,+Calle+Concepci%C3%B3n+Arenal+135,+03204+Elche&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div>
@@ -75,6 +88,6 @@
 </main>
 <nav class="barra-movil" aria-label="Contacto rápido"><a href="tel:+34966634136"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Llamar</span></a><a class="barra-movil__wa" href="https://wa.me/34633753221?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Talleres%20Terol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 10c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.6c-3.5 0-7-3.5-7-7l1.6-.5 1 2z"/></svg><span>WhatsApp</span></a><a class="barra-movil__presu" href="presupuesto.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg><span>Presupuesto</span></a></nav>
 <a class="wa-flotante" href="https://wa.me/34633753221?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Talleres%20Terol" aria-label="Escríbenos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 10c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.6c-3.5 0-7-3.5-7-7l1.6-.5 1 2z"/></svg></a>
-<script src="js/main.js?v=202612090937" defer></script>
+<script src="js/main.js?v=202612091001" defer></script>
 </body>
 </html>

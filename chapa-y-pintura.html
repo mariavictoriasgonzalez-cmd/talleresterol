@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=202612090937">
+<link rel="stylesheet" href="css/styles.css?v=202612091001">
 </head>
 <body>
 <a class="sr-only" href="#contenido">Saltar al contenido</a>
@@ -32,42 +32,61 @@
 </div>
 </header>
 <main id="contenido">
-<section class="cabecera-pagina">
-<div class="contenedor cabecera-pagina__grid">
-<div class="cabecera-pagina__texto">
+<section class="cabecera-foto">
+<img src="img/taller.jpg" srcset="img/taller-800.jpg 800w, img/taller.jpg 1600w" sizes="100vw" alt="Interior del taller con coches en reparación" width="1600" height="1200" fetchpriority="high">
+<div class="contenedor">
 <nav class="migas" aria-label="Estás en"><a href="index.html">Inicio</a> / Servicios / Chapa y pintura</nav>
 <h1>Chapa y pintura en Elche</h1>
-<p>Reparación integral de carrocería, de golpes leves a siniestros. Con bancada universal, cabina de pintura con horno y maquinaria de última generación.</p>
-<div class="botones"><a class="btn btn--rojo" href="presupuesto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Presupuesto con fotos</a><a class="btn btn--borde-claro" href="tel:+34966634136">966 634 136</a></div>
-</div>
-<img src="img/taller.jpg" srcset="img/taller-800.jpg 800w, img/taller.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="Interior del taller con coches en reparación" width="1600" height="1200">
+<p>De un roce en el parachoques a un siniestro completo. Bancada universal, cabina de pintura con horno y más de 45 años de oficio.</p>
+<div class="botones"><a class="btn btn--rojo" href="presupuesto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Presupuesto con fotos</a><a class="btn btn--borde-claro" href="tel:+34966634136">966 634 136</a></div>
+<ul class="chips-claros"><li>Todas las marcas</li><li>Todas las aseguradoras</li><li>Presupuesto gratis</li><li>Sin cita previa</li></ul>
 </div>
 </section>
-<div class="raya" aria-hidden="true"><span></span><span></span></div>
-<section class="seccion"><div class="contenedor dos-col">
-<div class="dos-col__texto"><span class="etiqueta">Qué hacemos</span><h2>Todo lo que necesita la carrocería de tu coche</h2><p>Trabajamos con todas las marcas de vehículos y garantizamos todas nuestras reparaciones. Te hacemos el presupuesto gratis y sin compromiso.</p></div>
-<ul class="lista lista--grande lista--borde"><li><div><strong>Reparación integral de carrocería</strong><span>Chapa completa, de golpes leves a siniestros.</span></div></li><li><div><strong>Bancada universal</strong><span>Para enderezar el chasis con precisión.</span></div></li><li><div><strong>Cabina de pintura con horno</strong><span>Acabado duradero y uniforme.</span></div></li><li><div><strong>Pintura ecológica</strong><span>Más respetuosa con el medio ambiente.</span></div></li><li><div><strong>Maquinaria de última generación</strong><span>Equipos de reparación actualizados.</span></div></li></ul>
+<section class="seccion"><div class="contenedor">
+<div class="cabecera-seccion"><div><span class="etiqueta">Qué hacemos</span><h2>Todo lo que necesita la carrocería de tu coche</h2></div><p>Trabajamos con todas las marcas y garantizamos todas nuestras reparaciones.</p></div>
+<ol class="filas">
+<li class="fila"><span class="fila__num">01</span><h3>Reparación de carrocería</h3><p>Chapa completa, de golpes leves a siniestros: aletas, puertas, capós, paragolpes y estructura.</p></li>
+<li class="fila"><span class="fila__num">02</span><h3>Bancada universal</h3><p>Para enderezar el chasis con precisión después de un golpe fuerte.</p></li>
+<li class="fila"><span class="fila__num">03</span><h3>Pintura en cabina con horno</h3><p>Igualamos el color de tu coche y lo secamos en horno para un acabado duradero y uniforme.</p></li>
+<li class="fila"><span class="fila__num">04</span><h3>Pintura ecológica</h3><p>Más respetuosa con el medio ambiente, con el mismo acabado.</p></li>
+</ol>
 </div></section>
-<section class="seccion seccion--blanca"><div class="contenedor">
-<div class="cabecera-seccion"><div><span class="etiqueta">El equipo del taller</span><h2>Con qué trabajamos</h2></div></div>
-<div class="tres-col">
+<section class="seccion seccion--blanca taller-vivo" id="trabajos" aria-labelledby="tv-titulo"><div class="contenedor">
+<div class="cabecera-seccion"><div><span class="etiqueta">Un golpe real, paso a paso</span><h2 id="tv-titulo">Así reparamos un coche</h2></div><p>Elige un coche y síguelo desde que llega hasta que lo entregamos.</p></div>
+<div class="tv-mando">
+<div class="tv-coches" role="group" aria-label="Elige un coche"><button type="button" data-coche="0" aria-pressed="true"><span>01</span>Golpe frontal</button><button type="button" data-coche="1" aria-pressed="false"><span>02</span>Clásico</button></div>
+<div class="tv-tabs" role="tablist" aria-label="Pasos de la reparación"><span class="tv-pastilla" aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" data-paso="0">Así llegó</button><button type="button" role="tab" aria-selected="false" data-paso="1">Diagnóstico</button><button type="button" role="tab" aria-selected="false" data-paso="2">Reparado</button><button type="button" role="tab" aria-selected="false" data-paso="3">Entrega</button></div>
+<button type="button" class="tv-siguiente">Siguiente paso <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<div class="tv-escena" tabindex="0" aria-roledescription="escena" aria-label="Reparación paso a paso. Usa las flechas del teclado para avanzar o retroceder.">
+<div class="tv-camara"><img class="tv-fondo" src="img/golpe-antes.jpg" alt="" aria-hidden="true"><img class="tv-foto" style="object-fit:contain" src="img/golpe-antes.jpg" alt="Coche plateado con el frontal destrozado por un golpe" width="657" height="700"></div>
+<div class="tv-revela" aria-hidden="true"><img class="tv-fondo" alt=""><img class="tv-foto" alt=""></div>
+<div class="tv-marca" aria-hidden="true"><span class="tv-marca__aro"></span><span class="tv-marca__texto"></span></div>
+<div class="tv-pie" aria-live="polite"><span class="tv-pie__num">01</span><span class="tv-pie__texto">Llega con el frontal destrozado tras un accidente.</span></div>
+<span class="tv-flecha" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+<div class="tv-entrega" aria-hidden="true">
+<div class="tv-entrega__coche"><img alt="" width="1600" height="1200"></div>
+<div class="tv-entrega__datos">
+<span class="etiqueta">Entregado</span>
+<h3 class="tv-entrega__titulo"></h3>
+<div class="tv-fichas"></div>
+<div class="tv-entrega__botones"><a class="btn btn--rojo" href="presupuesto.html">Pide tu presupuesto con fotos</a><a class="enlace-flecha" href="trabajos.html">Ver todos los trabajos →</a></div>
+</div>
+</div>
+</div>
+</div></section>
+<section class="seccion"><div class="contenedor">
+<div class="cabecera-seccion"><div><span class="etiqueta">El taller por dentro</span><h2>Con qué trabajamos</h2></div></div>
+<div class="dos-fotos">
 <figure class="figura"><img src="img/bancada.jpg" alt="Bancada universal del taller" width="516" height="387" loading="lazy" decoding="async"><figcaption><strong>Bancada universal.</strong> Para enderezar el chasis con precisión.</figcaption></figure>
-<figure class="figura"><div class="hueco-foto">[Foto de la cabina de pintura]</div><figcaption><strong>Cabina de pintura con horno.</strong> Acabado duradero y uniforme.</figcaption></figure>
-<figure class="figura"><img src="img/taller-800.jpg" alt="Interior del taller con coches en reparación" width="1600" height="1200" loading="lazy" decoding="async"><figcaption><strong>Maquinaria de última generación.</strong> Equipos de reparación actualizados.</figcaption></figure>
-</div></div></section>
-<section class="seccion"><div class="contenedor dos-col dos-col--centro" style="grid-template-columns:minmax(0,7fr) minmax(0,5fr)">
-<div class="foto-golpe" style="aspect-ratio:16/10"><img src="img/golpe-frontal.jpg" srcset="img/golpe-frontal-800.jpg 800w, img/golpe-frontal.jpg 1316w" sizes="(max-width: 800px) 100vw, 50vw" alt="Coche con el frontal destrozado por un golpe y el mismo coche reparado" width="1316" height="700" loading="lazy" decoding="async"><span class="pastilla">Antes</span><span class="pastilla pastilla--der">Después</span></div>
-<div class="dos-col__texto"><span class="etiqueta">Un trabajo real</span><h2>Golpe frontal</h2><p>Reparación completa de chapa y pintura tras un golpe frontal.</p><a class="enlace-flecha" href="trabajos.html">Ver más trabajos →</a></div>
+<figure class="figura"><img src="img/taller-800.jpg" srcset="img/taller-800.jpg 800w, img/taller.jpg 1600w" sizes="(max-width: 800px) 100vw, 50vw" alt="Interior del taller con coches en reparación" width="1600" height="1200" loading="lazy" decoding="async"><figcaption><strong>El taller.</strong> Espacio para trabajar varios coches a la vez.</figcaption></figure>
+</div>
 </div></section>
 <section class="seccion" style="padding-top:0"><div class="contenedor relacionados">
 <a href="seguros.html"><span class="etiqueta">¿Tienes seguro?</span><strong>Seguros →</strong><span>Trabajamos con todas las aseguradoras.</span></a>
 <a href="restauracion-de-clasicos.html"><span class="etiqueta">Otro servicio</span><strong>Restauración de clásicos →</strong><span>Devolvemos su aspecto original.</span></a>
 <a href="lunas-y-faros.html"><span class="etiqueta">Otro servicio</span><strong>Lunas y faros →</strong><span>Parabrisas, cristales y faros.</span></a>
 </div></section>
-<section class="seccion" style="padding-top:0"><div class="contenedor"><div class="cta">
-<div><span class="etiqueta etiqueta--clara">Presupuesto gratis</span><h2>Mándanos unas fotos y te decimos cuánto cuesta</h2></div>
-<a class="btn btn--blanco" href="presupuesto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Pedir presupuesto con fotos</a>
-</div></div></section>
 <section class="contacto" id="contacto">
 <div class="contenedor"><div class="contacto__caja">
 <div class="contacto__grid">
@@ -75,7 +94,7 @@
 <span class="etiqueta etiqueta--clara">Ven sin cita previa</span>
 <h2>Te hacemos el presupuesto gratis.</h2>
 <p>Para el coche de sustitución y las reparaciones exprés, llámanos antes y te damos cita.</p>
-<div class="botones"><a class="btn btn--rojo" href="tel:+34966634136">966 634 136</a><a class="btn btn--borde-claro" href="tel:+34633753221">Móvil 633 753 221</a></div>
+<div class="botones"><a class="btn btn--rojo" href="presupuesto.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Presupuesto con fotos</a><a class="btn btn--borde-claro" href="tel:+34966634136">966 634 136</a></div>
 </div>
 <iframe class="mapa" title="Mapa: Talleres Terol, Calle Concepción Arenal 135, Elche" src="https://www.google.com/maps?q=Talleres+Terol,+Calle+Concepci%C3%B3n+Arenal+135,+03204+Elche&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div>
@@ -91,6 +110,6 @@
 </main>
 <nav class="barra-movil" aria-label="Contacto rápido"><a href="tel:+34966634136"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Llamar</span></a><a class="barra-movil__wa" href="https://wa.me/34633753221?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Talleres%20Terol"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 10c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.6c-3.5 0-7-3.5-7-7l1.6-.5 1 2z"/></svg><span>WhatsApp</span></a><a class="barra-movil__presu" href="presupuesto.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg><span>Presupuesto</span></a></nav>
 <a class="wa-flotante" href="https://wa.me/34633753221?text=Hola%2C%20os%20escribo%20desde%20la%20web%20de%20Talleres%20Terol" aria-label="Escríbenos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 10c.5 2 2 3.5 4 4l1.2-1.2 2 1-.5 1.6c-3.5 0-7-3.5-7-7l1.6-.5 1 2z"/></svg></a>
-<script src="js/main.js?v=202612090937" defer></script>
+<script src="js/main.js?v=202612091001" defer></script>
 </body>
 </html>

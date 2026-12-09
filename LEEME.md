@@ -34,6 +34,13 @@ Si se publica en otro alojamiento que no sea Netlify, el formulario necesita otr
 - Las opiniones de Google se muestran en la portada (justo después de los servicios) y en Quiénes somos. Para cambiarlas, edita los bloques `opiniones-destacadas` de `index.html` y `quienes-somos.html`.
 - Quiénes somos lleva un comentario en el HTML con lo que falta: fundador, si es negocio familiar, quién lo lleva hoy y foto del equipo.
 
+## Cabeceras de las páginas interiores
+- Chapa y pintura y Quiénes somos: foto a todo lo ancho (`cabecera-foto`).
+- Seguros: cabecera roja (`cabecera-roja`) y cinta de logos en movimiento (`img/aseguradoras-tira.jpg`).
+- Restauración de clásicos: antes y después para arrastrar en la cabecera.
+- Lunas y faros: ilustración de un faro, a la espera de fotos reales.
+- Chapa y pintura incluye también «Así reparamos un coche» (la misma pieza animada de Inicio).
+
 ## Movimiento y fotos
 - Portada: tres fotos de fondo que se cambian cada 6 segundos con un zoom lento (taller, clásico restaurado y fachada). Para cambiarlas, edita el bloque `portada__fotos` de `index.html` y los textos de los botones `portada__puntos`.
 - Bajo el titular, la frase «Reparamos…» va rotando. Las palabras están en el bloque `rota` de `index.html`.

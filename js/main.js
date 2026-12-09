@@ -230,7 +230,7 @@
 
   // Bloques que aparecen suavemente al hacer scroll
   if (observa && !quieto) {
-    var piezas = document.querySelectorAll('main .cabecera-seccion, .servicio, .opinion, .paso, .foto-trabajo, .figura, .relacionados > a, .valores > div, .cifras > div, .bloque-presu, .nosotros__fotos, .nosotros__texto, .cta, .rejilla-trabajos figure, .lista-pasos li, .faq details, .bloque-servicio, .dos-col > *, .aseguradoras');
+    var piezas = document.querySelectorAll('main .cabecera-seccion, .servicio, .opinion, .paso, .foto-trabajo, .figura, .relacionados > a, .valores > div, .cifras > div, .bloque-presu, .nosotros__fotos, .nosotros__texto, .cta, .rejilla-trabajos figure, .lista-pasos li, .faq details, .bloque-servicio, .dos-col > *, .aseguradoras, .fila, .linea-pasos li, .tarjeta-servicio');
     if (piezas.length) {
       document.documentElement.classList.add('js-revelar');
       var obsPiezas = new IntersectionObserver(function (entradas) {
@@ -252,7 +252,7 @@
 // Fotos que se amplían a pantalla completa
 (function () {
   var imgs = Array.prototype.filter.call(document.querySelectorAll('main img'), function (img) {
-    return !img.closest('.portada__fotos, .comparar, a, .visor, .tv-escena');
+    return !img.closest('.portada__fotos, .comparar, a, .visor, .tv-escena, .logos-cinta, .cabecera-foto');
   });
   var visores = Array.prototype.slice.call(document.querySelectorAll('main .visor'));
   if (!imgs.length && !visores.length) return;

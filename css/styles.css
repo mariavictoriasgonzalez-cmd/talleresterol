@@ -560,3 +560,69 @@ input:user-invalid,select:user-invalid,textarea:user-invalid,input.mal{border-co
   .tv-fichas{gap:8px}.tv-ficha{min-height:0;padding:12px}
 }
 @media (prefers-reduced-motion:reduce){.tv-marca__aro::after{animation:none}.tv-pie{transition:none}}
+
+/* --- Páginas interiores: cabeceras y piezas propias --- */
+.cabecera-foto{position:relative;min-height:clamp(480px,74vh,660px);display:flex;align-items:flex-end;overflow:hidden;background:var(--navy);color:#fff}
+.cabecera-foto>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoom-lento 22s ease-in-out infinite alternate}
+.cabecera-foto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,14,30,.2) 0%,rgba(10,14,30,.5) 45%,rgba(10,14,30,.93) 100%)}
+.cabecera-foto>.contenedor{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:56px;display:flex;flex-direction:column;gap:20px}
+.cabecera-foto h1{font-size:clamp(46px,7.4vw,104px);font-weight:700;line-height:.94;max-width:13ch}
+.cabecera-foto p{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#E2E5EC;max-width:620px}
+.cabecera-foto--panoramica>img{object-position:50% 40%}
+.chips-claros{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:6px 0 0;padding:0}
+.chips-claros li{padding:8px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.35);font-size:14px;font-weight:500;color:#fff;background:rgba(255,255,255,.06)}
+.cabecera-roja{background:var(--rojo);color:#fff;overflow:hidden;position:relative}
+.cabecera-roja::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;border:70px solid rgba(255,255,255,.07);pointer-events:none}
+.cabecera-roja>.contenedor{position:relative;z-index:1;padding-top:96px;padding-bottom:80px;display:flex;flex-direction:column;gap:24px}
+.cabecera-roja h1{font-size:clamp(56px,9.5vw,140px);font-weight:700;line-height:.88;max-width:11ch}
+.cabecera-roja p{font-size:clamp(17px,1.6vw,21px);line-height:1.55;color:#FFE1E6;max-width:640px}
+.migas--blanca{color:#FFD4DB}
+.logos-cinta{background:#fff;overflow:hidden;padding:18px 0;border-bottom:1px solid var(--linea)}
+.logos-cinta__pista{display:flex;width:max-content;animation:cinta 70s linear infinite}
+.logos-cinta img{height:64px;width:auto;display:block}
+.filas{list-style:none;margin:0;padding:0}
+.fila{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:baseline;padding:30px 0;border-top:1px solid var(--linea-2)}
+.fila:last-child{border-bottom:1px solid var(--linea-2)}
+.fila__num{font-family:var(--titular);font-size:60px;font-weight:600;line-height:.9;color:var(--rojo)}
+.fila h3{font-size:clamp(24px,2.4vw,32px)}
+.fila p{margin:0;font-size:18px;line-height:1.55;color:var(--gris-2)}
+.dos-fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.dos-fotos img{aspect-ratio:4/3;object-fit:cover}
+.linea-pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.linea-pasos::before{content:"";position:absolute;left:28px;right:28px;top:27px;height:2px;background:var(--linea-2)}
+.linea-pasos li{position:relative;display:flex;flex-direction:column;gap:12px;padding-right:24px}
+.linea-pasos__num{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--titular);font-size:24px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px var(--fondo)}
+.linea-pasos li:last-child .linea-pasos__num{background:var(--rojo)}
+.linea-pasos h3{font-size:22px}
+.linea-pasos p{margin:0;font-size:16px;line-height:1.55;color:var(--gris-2)}
+.ventajas--dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.comparar--cabecera{border-radius:var(--radio)}
+.ilustracion-faro{width:100%;height:auto;display:block}
+.ilustracion-faro__haz{animation:haz 3.2s ease-in-out infinite alternate}
+@keyframes haz{from{opacity:.55}to{opacity:1}}
+.tarjetas-servicio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tarjeta-servicio{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.tarjeta-servicio__icono{width:76px;height:76px;border-radius:20px;background:var(--fondo);color:var(--rojo);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.tarjeta-servicio h2{font-size:clamp(26px,2.4vw,32px)}
+.tarjeta-servicio p{margin:0;font-size:17px;line-height:1.55;color:var(--gris-2)}
+.lista span{font-size:15px}.lista strong{font-size:17px}
+@media (max-width:1024px){
+  .linea-pasos{grid-template-columns:1fr;gap:28px}
+  .linea-pasos::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto}
+  .linea-pasos li{padding:0 0 0 84px;min-height:56px}
+  .linea-pasos__num{position:absolute;left:0;top:0}
+  .tarjetas-servicio{grid-template-columns:1fr}
+  .fila{grid-template-columns:80px minmax(0,1fr)}
+  .fila p{grid-column:2}
+}
+@media (max-width:640px){
+  .cabecera-foto>.contenedor{padding-top:110px;padding-bottom:36px}
+  .cabecera-roja>.contenedor{padding-top:64px;padding-bottom:56px}
+  .fila{grid-template-columns:1fr;gap:8px;padding:24px 0}
+  .fila p{grid-column:auto;font-size:16px}
+  .fila__num{font-size:44px}
+  .dos-fotos,.ventajas--dos{grid-template-columns:1fr}
+  .logos-cinta img{height:48px}
+  .tarjeta-servicio{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){.cabecera-foto>img,.logos-cinta__pista,.ilustracion-faro__haz{animation:none}}
